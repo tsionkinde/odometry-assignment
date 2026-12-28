@@ -1,0 +1,13 @@
+[93mInitialized new /root/.evo/settings.json[39m
+RPE w.r.t. translation part (m)
+for delta = 10.0 (m) using all pairs
+(not aligned)
+
+       max	7.921357
+      mean	1.459179
+    median	1.088190
+       min	0.116205
+      rmse	1.880794
+       sse	852.510052
+       std	1.186669
+

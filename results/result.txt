@@ -1,0 +1,4 @@
+matched poses: 270
+path length: 219.5 m
+relative translational error: 6.737 %
+relative rotational error: 17.279 deg/100 m
