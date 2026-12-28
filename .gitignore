@@ -1,0 +1,4 @@
+*.bag
+bags/
+*.db3
+__pycache__/

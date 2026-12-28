@@ -1,7 +1,11 @@
 # KISS-ICP on Newer College 01_short_experiment
 
+<<<<<<< HEAD
 Result: ATE 4.45 m RMSE, RPE (10 m) 1.88 m RMSE, KITTI-style error 6.74 %, from 270 poses.
 Note: ouster_scan-001.zip holds scattered scans (about one per second), so this does not reproduce the paper's full-rate result.
+=======
+Status: setup and build done; runs and results not yet added.
+>>>>>>> 1caca3b0d275c67081cb008b258c72f0fc160287
 
 ## Environment
 - Ubuntu 22.04.5 on WSL2, ROS 2 Humble
@@ -18,6 +22,7 @@ Note: ouster_scan-001.zip holds scattered scans (about one per second), so this 
     cd ~/ros2_ws && source /opt/ros/humble/setup.bash
     colcon build --packages-select kiss_icp
 
+<<<<<<< HEAD
 ## Run (data is streamed, about 2 GB of traffic)
 Both terminals:
 
@@ -39,3 +44,22 @@ Get ground_truth/registered_poses.csv from https://huggingface.co/datasets/ori-d
     python3 scripts/evaluate_ncd.py registered_poses.csv kiss_odometry.tum
     evo_ape tum gt.tum kiss_aligned.tum -a
     evo_rpe tum gt.tum kiss_aligned.tum --delta 10 --delta_unit m --all_pairs
+=======
+## Data (not included)
+From https://huggingface.co/datasets/ori-drs/newer_college_dataset get the 2020
+01_short_experiment bags and registered_poses.csv into ~/ncd.
+
+    python3 -m venv ~/venv && ~/venv/bin/pip install rosbags evo
+    ./scripts/convert_bags.sh
+
+## Run (three terminals, each after `source ~/ros2_ws/install/setup.bash`)
+    ros2 launch kiss_icp odometry.launch.py topic:=/os1_cloud_node/points
+    cd ~/ncd && ros2 bag record -o run_default /kiss/odometry
+    cd ~/ncd && for b in bags/part*; do ros2 bag play $b; done
+
+For the voxel size study add `config_file:=/path/to/voxel05.yaml` to the launch command.
+
+## Evaluate
+    cd ~/ncd && source ~/venv/bin/activate
+    /path/to/this/repo/scripts/run_eval.sh run_default
+>>>>>>> 1caca3b0d275c67081cb008b258c72f0fc160287
